@@ -7,9 +7,11 @@ import Reveal from "@/components/reveal";
 import Button from "@/components/button";
 import CtaBanner from "@/components/cta-banner";
 import { getHomePage, getEntreprisesPage } from "@/sanity/lib/queries";
+import JsonLd from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Événements Entreprises, concessions & marques automobiles",
+  title: "Entreprises et concessions",
   description:
     "Take Your Gloves organise, à votre nom ou en partenariat, des expériences automobiles pour vos clients : rallyes, journées circuit, stages glace et accès VIP en courses. Pour concessions, garages, carrossiers et selliers.",
   alternates: { canonical: "https://take-your-gloves.com/entreprises" },
@@ -62,6 +64,7 @@ export default async function EntreprisesPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: "Entreprises", path: "/entreprises" }])} />
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden pt-28 pb-16 lg:pt-40 lg:pb-24">
         <div className="absolute inset-0">

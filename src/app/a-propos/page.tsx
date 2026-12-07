@@ -5,9 +5,11 @@ import Reveal from "@/components/reveal";
 import CtaBanner from "@/components/cta-banner";
 import StatsStrip from "@/components/stats-strip";
 import { getAboutPage, getSiteSettings, getHomePage } from "@/sanity/lib/queries";
+import JsonLd from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "À propos, notre histoire & nos valeurs",
+  title: "Notre histoire",
   description:
     "Née à Strasbourg d'une passion partagée, Take Your Gloves organise des rallyes touristiques et trackdays en Alsace depuis plusieurs années. Découvrez notre histoire, notre équipe et nos valeurs.",
   alternates: { canonical: "https://take-your-gloves.com/a-propos" },
@@ -55,6 +57,7 @@ export default async function AProposPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: "À propos", path: "/a-propos" }])} />
       <section className="relative overflow-hidden pt-28 pb-16 lg:pt-40 lg:pb-24">
         <div className="absolute inset-0">
           <Photo

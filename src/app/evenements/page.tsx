@@ -6,9 +6,11 @@ import EventsList from "@/components/events-list";
 import CountUp from "@/components/count-up";
 import CtaBanner from "@/components/cta-banner";
 import { getAllEvents, getEventsPage, getHomePage } from "@/sanity/lib/queries";
+import JsonLd from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Calendrier 2027, rallyes & trackdays en Alsace",
+  title: "Calendrier 2027 des rallyes",
   description:
     "Calendrier complet 2027 : rallyes touristiques, trackdays, roulages sur glace et road trips en voiture de sport. Alsace, Grand Est et toute l'Europe.",
   alternates: { canonical: "https://take-your-gloves.com/evenements" },
@@ -43,6 +45,7 @@ export default async function EvenementsPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: "Calendrier 2027", path: "/evenements" }])} />
       <section className="relative overflow-hidden rounded-b-[2.5rem] pt-28 pb-12 lg:pt-40 lg:pb-20">
         <div className="absolute inset-0">
           <Photo

@@ -3,9 +3,11 @@ import SectionHeading from "@/components/section-heading";
 import TestimonialCard from "@/components/testimonial-card";
 import CtaBanner from "@/components/cta-banner";
 import { getAllTestimonials, getHomePage, getTemoignagesPage } from "@/sanity/lib/queries";
+import JsonLd from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Témoignages, avis de nos pilotes",
+  title: "Avis des participants",
   description:
     "Plus de 250 passionnés automobiles témoignent de leurs expériences lors des rallyes touristiques, trackdays et sorties Take Your Gloves en Alsace. Lisez leurs avis.",
   alternates: { canonical: "https://take-your-gloves.com/temoignages" },
@@ -30,6 +32,7 @@ export default async function TemoignagesPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: "Témoignages", path: "/temoignages" }])} />
       <section className="pt-28 pb-16 lg:pt-40">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <SectionHeading

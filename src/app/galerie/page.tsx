@@ -5,9 +5,11 @@ import CtaBanner from "@/components/cta-banner";
 import { getAllGalleryPhotos, getSiteSettings } from "@/sanity/lib/queries";
 import { urlFor } from "@/sanity/lib/image";
 import { safeImageSrc } from "@/lib/masked-images";
+import JsonLd from "@/components/json-ld";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Galerie Photos, rallyes & sorties automobiles",
+  title: "Galerie photos",
   description:
     "Photos de nos rallyes touristiques, trackdays et sorties en voiture de sport en Alsace et en Europe. Galerie Take Your Gloves.",
   alternates: { canonical: "https://take-your-gloves.com/galerie" },
@@ -93,6 +95,7 @@ export default async function GaleriePage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: "Galerie", path: "/galerie" }])} />
       <section className="pt-28 pb-10 lg:pt-40 lg:pb-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <SectionHeading

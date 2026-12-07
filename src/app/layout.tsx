@@ -8,6 +8,8 @@ import LenisProvider from "@/components/lenis-provider";
 import MotionProvider from "@/components/motion-provider";
 import ScrollProgress from "@/components/scroll-progress";
 import { getSiteSettings, getAllEvents } from "@/sanity/lib/queries";
+import JsonLd from "@/components/json-ld";
+import { organizationJsonLd, webSiteJsonLd } from "@/lib/seo";
 
 const geist = Geist({
   variable: "--font-geist",
@@ -19,11 +21,11 @@ const BASE_URL = "https://take-your-gloves.com";
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Take Your Gloves | Rallyes & Événements Automobiles en Alsace",
+    default: "Take Your Gloves : rallyes et trackdays en Alsace",
     template: "%s | Take Your Gloves",
   },
   description:
-    "Organisateur de rallyes touristiques, trackdays et sorties en voiture de sport en Alsace et Grand Est. Rejoignez une communauté de plus de 250 passionnés automobiles. Strasbourg.",
+    "Rallyes touristiques, trackdays, roulage sur glace et road trips en voiture de sport, au départ de l'Alsace. Découvrez les 9 dates 2027 et réservez.",
   keywords: [
     "rallye touristique Alsace",
     "trackday Alsace",
@@ -47,7 +49,7 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: BASE_URL,
     siteName: "Take Your Gloves",
-    title: "Take Your Gloves | Rallyes & Événements Automobiles en Alsace",
+    title: "Take Your Gloves : rallyes et trackdays en Alsace",
     description:
       "Rallyes touristiques, trackdays et sorties conviviales en voiture de sport. Vivez le plaisir de conduire en Alsace et Grand Est.",
     images: [
@@ -61,7 +63,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Take Your Gloves | Rallyes & Événements Automobiles en Alsace",
+    title: "Take Your Gloves : rallyes et trackdays en Alsace",
     description:
       "Rallyes touristiques, trackdays et sorties conviviales en voiture de sport en Alsace.",
     images: ["/images/ardennes-chateau-parade.jpg"],
@@ -85,45 +87,20 @@ export default async function RootLayout({
 }>) {
   const [settings, events] = await Promise.all([getSiteSettings(), getAllEvents()]);
   const logoUrl = settings?.logoUrl ?? "/images/logo.png";
-  const phone = settings?.phone ?? "+33 (0)6 00 00 00 00";
-
-  const localBusinessJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SportsOrganization",
-    name: "Take Your Gloves",
-    description:
-      "Organisateur de rallyes touristiques, trackdays et sorties en voiture de sport en Alsace et Grand Est.",
-    url: BASE_URL,
-    logo: logoUrl.startsWith("http") ? logoUrl : `${BASE_URL}${logoUrl}`,
-    image: `${BASE_URL}/images/ardennes-chateau-parade.jpg`,
-    telephone: phone.replace(/[()\s]/g, ""),
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Strasbourg",
-      addressRegion: "Alsace",
-      addressCountry: "FR",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 48.5734,
-      longitude: 7.7521,
-    },
-    areaServed: {
-      "@type": "GeoRegion",
-      name: "Alsace, Grand Est, France",
-    },
-    sameAs: [
-      settings?.facebookUrl ?? "https://www.facebook.com/TakeYourGlovesEvent/",
-      ...(settings?.instagramUrl ? [settings.instagramUrl] : []),
-    ],
-  };
 
   return (
     <html lang="fr" className={`${geist.variable} h-full antialiased`}>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        <JsonLd
+          data={[
+            organizationJsonLd({
+              logoUrl,
+              phone: settings?.phone,
+              facebookUrl: settings?.facebookUrl ?? "https://www.facebook.com/TakeYourGlovesEvent/",
+              instagramUrl: settings?.instagramUrl,
+            }),
+            webSiteJsonLd(),
+          ]}
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans antialiased">
