@@ -31,9 +31,18 @@ export function splitStatus(status?: string): { capacity?: string; badge?: strin
   return { capacity: m?.[0], badge: badge || undefined };
 }
 
-export type EventExtras = { duration?: string; inclusions?: string; gallery?: string[]; galleryMatch?: string };
+export type EventExtras = { duration?: string; inclusions?: string; gallery?: string[]; galleryMatch?: string; programPhotos?: string[] };
 /** Valeurs par défaut (modifiables dans Sanity : les champs Sanity prennent le dessus). */
-export const EVENT_EXTRAS: Record<string, EventExtras> = {};
+export const EVENT_EXTRAS: Record<string, EventExtras> = {
+  // Une photo de fond par journée du programme, dans l'ordre.
+  bourgogne: {
+    programPhotos: [
+      "/images/bourgogne-route.jpg",
+      "/images/ardennes-chateau-parade.jpg",
+      "/images/banquet-marlenheim-176.jpg",
+    ],
+  },
+};
 
 export const categories = [
   "Rallye touristique",

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import Image from "next/image";
 import { PortableText } from "@portabletext/react";
 import Reveal from "@/components/reveal";
 import CalendarCard from "@/components/calendar-card";
@@ -143,8 +144,23 @@ export default async function EventDetailPage({
                 Le programme
               </h2>
               <ol className="mt-8 space-y-4">
-                {event.program?.map((d) => (
-                  <li key={d._key} className="rounded-2xl border border-line bg-background p-6">
+                {event.program?.map((d, i) => (
+                  <li
+                    key={d._key}
+                    className={`relative isolate overflow-hidden rounded-2xl border border-line bg-background p-6 ${extras.programPhotos?.[i] ? "pt-52 sm:pt-72" : ""}`}
+                  >
+                    {extras.programPhotos?.[i] && (
+                      <div className="absolute inset-x-0 top-0 -z-10 h-72 sm:h-96" aria-hidden="true">
+                        <Image
+                          src={extras.programPhotos[i]}
+                          alt=""
+                          fill
+                          sizes="(min-width: 1024px) 700px, 100vw"
+                          className="object-cover"
+                        />
+                        <div className="absolute inset-x-0 -bottom-px top-0 bg-gradient-to-b from-transparent from-35% via-background/85 via-75% to-background to-95%" />
+                      </div>
+                    )}
                     {d.day && (
                       <p className="font-display text-xs uppercase tracking-[0.2em] text-gold">{d.day}</p>
                     )}
