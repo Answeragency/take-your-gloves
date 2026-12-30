@@ -37,7 +37,7 @@ export const EVENT_EXTRAS: Record<string, EventExtras> = {
   // Une photo de fond par journée du programme, dans l'ordre.
   bourgogne: {
     programPhotos: [
-      "/images/bourgogne-route.jpg",
+      "/images/bourgogne-porsche-bmw.jpg",
       "/images/ardennes-chateau-parade.jpg",
       "/images/banquet-marlenheim-176.jpg",
     ],
