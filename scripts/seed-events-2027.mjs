@@ -4,6 +4,8 @@
  *
  *   NODE_OPTIONS=--use-system-ca node scripts/seed-events-2027.mjs
  *
+ * Un seul événement, sans rien supprimer : ajouter son slug, ex. « ... seed-events-2027.mjs bourgogne ».
+ *
  * Le jeton SANITY_API_TOKEN est lu dans .env.local (jamais commité).
  */
 import { createClient } from "@sanity/client";
@@ -34,9 +36,12 @@ const start = src.indexOf("export const calendar: CalendarEvent[] = [");
 const end = src.indexOf("\n];\n", start);
 const events = new Function(`return ${src.slice(start, end + 3).replace(/^export const calendar: CalendarEvent\[\] = /, "")}`)();
 
+const only = process.argv[2];
+if (only && !events.some((e) => e.slug === only)) throw new Error(`Slug inconnu : ${only}`);
+
 const keep = new Set(events.map((e) => `event-${e.slug}`));
 
-for (const e of events) {
+for (const e of events.filter((e) => !only || e.slug === only)) {
   const file = `public${e.image}`;
   const asset = await client.assets.upload("image", createReadStream(file), {
     filename: file.split("/").pop(),
@@ -46,15 +51,16 @@ for (const e of events) {
     _id: `event-${slug}`,
     _type: "event",
     ...fields,
+    ...(fields.program ? { program: fields.program.map((d, i) => ({ _key: `jour-${i + 1}`, _type: "programDay", ...d })) } : {}),
     slug: { _type: "slug", current: slug },
     image: { _type: "image", asset: { _type: "reference", _ref: asset._id }, alt: `Affiche ${e.title}, ${e.dateLabel} 2027` },
   });
   console.log("✓", e.title);
 }
 
-const old = await client.fetch(`*[_type == "event" && !(_id in $keep)]._id`, { keep: [...keep] });
+const old = only ? [] : await client.fetch(`*[_type == "event" && !(_id in $keep)]._id`, { keep: [...keep] });
 for (const id of old) {
   await client.delete(id);
   console.log("✗ supprimé", id);
 }
-console.log(`\n${events.length} événements publiés, ${old.length} ancien(s) supprimé(s).`);
+console.log(`\n${only ? 1 : events.length} événement(s) publié(s), ${old.length} ancien(s) supprimé(s).`);

@@ -151,10 +151,26 @@ export default async function EventDetailPage({
                     {d.title && (
                       <h3 className="mt-2 font-display text-lg tracking-tight text-foreground">{d.title}</h3>
                     )}
-                    {d.text && <p className="mt-2 text-sm leading-relaxed text-muted">{d.text}</p>}
+                    {d.text && <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted">{d.text}</p>}
                   </li>
                 ))}
               </ol>
+              {event.included?.length ? (
+                <div className="mt-12">
+                  <h3 className="font-display text-2xl tracking-tight text-foreground">Ce qui est compris</h3>
+                  <ul className="mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+                    {event.included.map((x) => <li key={x}>{x}</li>)}
+                  </ul>
+                </div>
+              ) : null}
+              {event.excluded?.length ? (
+                <div className="mt-8">
+                  <h3 className="font-display text-2xl tracking-tight text-foreground">Ce qui n&apos;est pas compris</h3>
+                  <ul className="mt-5 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
+                    {event.excluded.map((x) => <li key={x}>{x}</li>)}
+                  </ul>
+                </div>
+              ) : null}
             </Reveal>
             <Reveal delay={0.1} className="lg:sticky lg:top-28">
               <span id="infos" className="block scroll-mt-32" />

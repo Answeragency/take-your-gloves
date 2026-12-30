@@ -131,6 +131,18 @@ export const eventSchema = defineType({
       description: 'Info clé. Ex : "Hôtels 4 étoiles, pension complète"',
     }),
     defineField({
+      name: "included",
+      title: "Ce qui est compris",
+      type: "array",
+      of: [{ type: "string" }],
+    }),
+    defineField({
+      name: "excluded",
+      title: "Ce qui n'est pas compris",
+      type: "array",
+      of: [{ type: "string" }],
+    }),
+    defineField({
       name: "gallery",
       title: "Carrousel photos",
       type: "array",

@@ -12,6 +12,9 @@ export type CalendarEvent = {
   status?: string;
   statusType: StatusType;
   image?: string;
+  program?: { day?: string; title?: string; text?: string }[];
+  included?: string[];
+  excluded?: string[];
 };
 
 /** Ancien nom de catégorie encore présent dans Sanity : affiché sous son nouveau nom. */
@@ -64,10 +67,39 @@ export const calendar: CalendarEvent[] = [
     location: "Bourgogne, France",
     duration: "3 jours",
     description:
-      "Trois jours sur les routes de Bourgogne, entre vignobles, villages de caractère et belles courbes, au volant de votre voiture de sport. Un rallye touristique pensé pour le plaisir de conduire et la découverte.",
-    status: "Programme à découvrir très bientôt.",
-    statusType: "soon",
+      "Trois jours en Bourgogne au volant de votre voiture, entre les routes boisées du Morvan, les châteaux et les vignobles. Des visites, une dégustation dans un domaine viticole et de belles tables à partager avec les autres équipages.",
+    status: "Inscriptions ouvertes.",
+    statusType: "available",
     image: "/images/poster-bourgogne-2027.jpg",
+    program: [
+      {
+        day: "Vendredi 16 avril",
+        title: "De Mulhouse au Morvan",
+        text: "Matin : petit déjeuner d'accueil sur un site mulhousien à découvrir, remise du pack de bienvenue et rencontre des équipages. Nous prenons ensuite la route de la Bourgogne.\n\nMidi : visite d'un célèbre château et de ses collections, puis déjeuner sur place.\n\nAprès-midi : premières routes sinueuses du Morvan, avec une halte au lac des Settons.\n\nSoir : dîner et nuit au Moulin des Ruats, hôtel 3 étoiles au bord de l'eau, privatisé pour le groupe.",
+      },
+      {
+        day: "Samedi 17 avril",
+        title: "Le Morvan et ses châteaux",
+        text: "Matin : retour sur les routes du Morvan, jusqu'à un château du XIIe siècle qui fut la demeure de l'un des plus célèbres maréchaux de France.\n\nMidi : déjeuner typiquement bourguignon.\n\nAprès-midi : de belles routes et deux visites, entre artisanat et histoire.\n\nSoir : dîner et nuit au Château de Chailly, hôtel 4 étoiles, où nos voitures stationneront dans un cadre unique.",
+      },
+      {
+        day: "Dimanche 18 avril",
+        title: "La route des vignobles",
+        text: "Matin : visite d'un domaine viticole et dégustation de ses vins, puis route à travers les vignes.\n\nMidi : déjeuner dans un château pour terminer le séjour ensemble.\n\nAprès-midi : retour en groupe en Alsace.",
+      },
+    ],
+    included: [
+      "Deux nuits en hôtels 3 et 4 étoiles",
+      "Trois petits déjeuners, trois déjeuners et deux dîners (hors boissons)",
+      "Les visites et les étapes découvertes",
+      "Le roulage en convoi avec des ouvreurs expérimentés",
+      "Le road-book complet",
+      "Le prêt d'un talkie-walkie par voiture",
+      "Un photographe professionnel pendant le séjour",
+      "Le pack de bienvenue et la plaque souvenir",
+      "L'encadrement et l'assurance RC organisateur",
+    ],
+    excluded: ["Le carburant et les éventuels péages", "Les boissons et autres extras"],
   },
   {
     slug: "rallye-gourmand",
