@@ -86,7 +86,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const [settings, events] = await Promise.all([getSiteSettings(), getAllEvents()]);
-  const logoUrl = settings?.logoUrl ?? "/images/logo-rond.webp";
+  const logoUrl = settings?.logoUrl ?? "/images/logo-rond-transparent.webp";
 
   return (
     <html lang="fr" className={`${geist.variable} h-full antialiased`}>
@@ -94,7 +94,8 @@ export default async function RootLayout({
         <JsonLd
           data={[
             organizationJsonLd({
-              logoUrl,
+              // Google affiche le logo sur fond blanc : version avec fond
+              logoUrl: settings?.logoUrl ?? "/images/logo-rond.webp",
               phone: settings?.phone,
               facebookUrl: settings?.facebookUrl ?? "https://www.facebook.com/TakeYourGlovesEvent/",
               instagramUrl: settings?.instagramUrl,

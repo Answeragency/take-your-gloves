@@ -47,7 +47,7 @@ export default async function Footer() {
             <Link href="/" className="inline-block">
               <Image
                 quality={90}
-                src={settings?.logoUrl ?? "/images/logo-rond.webp"}
+                src={settings?.logoUrl ?? "/images/logo-rond-transparent.webp"}
                 alt="Take Your Gloves"
                 width={140}
                 height={52}

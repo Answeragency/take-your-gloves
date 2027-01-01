@@ -16,7 +16,7 @@ const staticLinks = [
 ];
 
 export default function Nav({
-  logoUrl = "/images/logo-rond.webp",
+  logoUrl = "/images/logo-rond-transparent.webp",
   events = [],
 }: {
   logoUrl?: string;
@@ -71,7 +71,7 @@ export default function Nav({
               alt="Take Your Gloves"
               width={160}
               height={60}
-              className="-my-2 h-18 w-auto object-contain"
+              className="-my-2 h-18 w-auto object-contain drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]"
               priority
             />
           </Link>
