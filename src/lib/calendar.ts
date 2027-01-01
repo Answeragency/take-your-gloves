@@ -84,17 +84,17 @@ export const calendar: CalendarEvent[] = [
       {
         day: "Vendredi 16 avril",
         title: "De Mulhouse au Morvan",
-        text: "Matin : petit déjeuner d'accueil sur un site mulhousien à découvrir, remise du pack de bienvenue et rencontre des équipages. Nous prenons ensuite la route de la Bourgogne.\n\nMidi : visite d'un célèbre château et de ses collections, puis déjeuner sur place.\n\nAprès-midi : premières routes sinueuses du Morvan, avec une halte au lac des Settons.\n\nSoir : dîner et nuit au Moulin des Ruats, hôtel 3 étoiles au bord de l'eau, privatisé pour le groupe.",
+        text: "Découverte du Morvan et d'un château emblématique de la région, avec ses collections, avant de terminer dans notre hôtel privatisé au bord de la rivière.",
       },
       {
         day: "Samedi 17 avril",
         title: "Le Morvan et ses châteaux",
-        text: "Matin : retour sur les routes du Morvan, jusqu'à un château du XIIe siècle qui fut la demeure de l'un des plus célèbres maréchaux de France.\n\nMidi : déjeuner typiquement bourguignon.\n\nAprès-midi : de belles routes et deux visites, entre artisanat et histoire.\n\nSoir : dîner et nuit au Château de Chailly, hôtel 4 étoiles, où nos voitures stationneront dans un cadre unique.",
+        text: "De belles routes à travers le Morvan, un château chargé d'histoire et une pause entre artisanat et patrimoine, avant une soirée dans un cadre unique.",
       },
       {
         day: "Dimanche 18 avril",
         title: "La route des vignobles",
-        text: "Matin : visite d'un domaine viticole et dégustation de ses vins, puis route à travers les vignes.\n\nMidi : déjeuner dans un château pour terminer le séjour ensemble.\n\nAprès-midi : retour en groupe en Alsace.",
+        text: "Visite et dégustation dans un domaine viticole, puis une route à travers les vignes et un dernier déjeuner ensemble avant le retour en Alsace.",
       },
     ],
     included: [
