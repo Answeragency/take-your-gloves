@@ -86,7 +86,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const [settings, events] = await Promise.all([getSiteSettings(), getAllEvents()]);
-  const logoUrl = settings?.logoUrl ?? "/images/logo.png";
+  const logoUrl = settings?.logoUrl ?? "/images/logo-rond.webp";
 
   return (
     <html lang="fr" className={`${geist.variable} h-full antialiased`}>

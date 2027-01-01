@@ -47,11 +47,11 @@ export default async function Footer() {
             <Link href="/" className="inline-block">
               <Image
                 quality={90}
-                src={settings?.logoUrl ?? "/images/logo.png"}
+                src={settings?.logoUrl ?? "/images/logo-rond.webp"}
                 alt="Take Your Gloves"
                 width={140}
                 height={52}
-                className="h-12 w-auto object-contain"
+                className="h-24 w-auto object-contain"
               />
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
