@@ -7,6 +7,7 @@
 const MASKED = new Set([
   "amg-gtr-foret",
   "ardennes-chateau-parade",
+  "ardennes-chateau-voitures",
   "glace-convoi",
   "glace-groupe",
   "glace-portrait",
